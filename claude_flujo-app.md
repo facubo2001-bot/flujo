@@ -655,3 +655,7 @@ Aportes externos en la caja (plata nueva que entra a Balanz, cauciones/MM) · "O
 ## Tooltip de Ritmo del mes sin la proyección repetida (11-nov-2026)
 - Facu: el día de hoy mostraba "noviembre $ 930.595 · Proyección $ 930.595" (la proyección arranca en el valor real de hoy). `Charts.line`: una serie `dashed` con el mismo color y el mismo valor que una serie sólida ese índice no se lista en el tooltip.
 - Recordatorio de por qué "Gastos de noviembre" (card) ≠ la línea del gráfico: la card suma todo lo del mes, incluido lo que tiene fecha posterior a hoy (fijos que se debitan más adelante, compras cargadas a futuro); la línea real llega solo hasta hoy y lo de fecha futura entra en la proyección en su día (salto visible).
+
+## Resumen: "Promedio" con la misma base + franja gris pegada (1-dic-2026)
+- El "Promedio" de la tarjeta Gastos comparaba `c.total` (incluye lo cargado con fecha futura: fijos del 26, etc.) contra el promedio acumulado a hoy: el 1-dic daba +34 % en rojo cuando lo real era −17 % ($ 363.625 vs $ 437.616). Ahora compara lo gastado con fecha ≤ hoy (`realHoy`, desde `c.byDay`) contra el promedio al mismo día. Meses pasados: `c.total`.
+- `.chart .hit:hover` solo con `@media (hover:hover)`: en iPhone el :hover quedaba pegado en la última columna tocada (franja gris en el día 31).

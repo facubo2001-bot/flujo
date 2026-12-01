@@ -97,7 +97,10 @@ function viewResumen() {
   // --- 4 tarjetas: numero grande + 3 filas parejas, sin parrafos (mismo criterio que Cartera)
   const kARS = v => `$ ${abrevARS(v)}`;
   const semPres = x => x > 1 ? 'neg' : x > 0.85 ? 'mid' : 'pos';
-  const deltaProm = avgToDate ? (c.total - avgToDate) / avgToDate : null;
+  // vs promedio: lo gastado con fecha hasta hoy contra el promedio a este mismo dia. Antes usaba c.total, que suma lo
+  // cargado con fecha futura (fijos del 26, etc.): el 1-dic daba +34 % con -17 % real (Facu, 1-dic).
+  const realHoy = isCur ? Object.entries(c.byDay || {}).reduce((a, [d, v]) => Number(d) <= dia ? a + (v || 0) : a, 0) : c.total;
+  const deltaProm = avgToDate ? (realHoy - avgToDate) / avgToDate : null;
   // --- dos tarjetas (Facu: cuatro + el grafico eran redundantes)
   html += kpi({ label: `Gastos de ${mesN}`, value: M.f(c.total), cls: 'hero', stats: [
     { k: 'Promedio', v: deltaProm != null ? `${deltaProm >= 0 ? '+' : '\u2212'}${Math.round(Math.abs(deltaProm) * 100)} %` : '\u2014', cls: deltaProm == null ? '' : deltaProm > 0.05 ? 'neg' : deltaProm < -0.05 ? 'pos' : '' },

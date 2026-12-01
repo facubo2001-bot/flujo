@@ -187,7 +187,8 @@ button.card svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;s
 .chart .lbl{font-size:11px;fill:var(--ink-2)}
 .chart .lbl.strong{fill:var(--ink);font-weight:800}
 .chart .hit{fill:transparent}
-.chart .hit:hover{fill:color-mix(in srgb,var(--ink) 4%,transparent)}
+/* solo con mouse: en el celular el :hover queda pegado en la ultima columna tocada (franja gris, 1-dic) */
+@media (hover:hover){.chart .hit:hover{fill:color-mix(in srgb,var(--ink) 4%,transparent)}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}

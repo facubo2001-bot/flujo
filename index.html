@@ -211,7 +211,8 @@ button.card svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;s
 .chart .lbl{font-size:11px;fill:var(--ink-2)}
 .chart .lbl.strong{fill:var(--ink);font-weight:800}
 .chart .hit{fill:transparent}
-.chart .hit:hover{fill:color-mix(in srgb,var(--ink) 4%,transparent)}
+/* solo con mouse: en el celular el :hover queda pegado en la ultima columna tocada (franja gris, 1-dic) */
+@media (hover:hover){.chart .hit:hover{fill:color-mix(in srgb,var(--ink) 4%,transparent)}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -1681,7 +1682,7 @@ function defaultState() {
     cartera: { operaciones: [], alertas: {}, precios: {}, preciosFecha: null, historial: {}, spy: {}, inicio: null, fund: {} },
   };
 }
-const BUILD = '202611111646';
+const BUILD = '202612012315';
 let state = defaultState();
 const ui = { view: 'resumen', mes: D.thisMonth(), cur: 'ARS', sort: { key: 'fecha', dir: -1 }, filtros: {}, trendRange: 6 };
 
@@ -4361,7 +4362,10 @@ function viewResumen() {
   // --- 4 tarjetas: numero grande + 3 filas parejas, sin parrafos (mismo criterio que Cartera)
   const kARS = v => `$ ${abrevARS(v)}`;
   const semPres = x => x > 1 ? 'neg' : x > 0.85 ? 'mid' : 'pos';
-  const deltaProm = avgToDate ? (c.total - avgToDate) / avgToDate : null;
+  // vs promedio: lo gastado con fecha hasta hoy contra el promedio a este mismo dia. Antes usaba c.total, que suma lo
+  // cargado con fecha futura (fijos del 26, etc.): el 1-dic daba +34 % con -17 % real (Facu, 1-dic).
+  const realHoy = isCur ? Object.entries(c.byDay || {}).reduce((a, [d, v]) => Number(d) <= dia ? a + (v || 0) : a, 0) : c.total;
+  const deltaProm = avgToDate ? (realHoy - avgToDate) / avgToDate : null;
   // --- dos tarjetas (Facu: cuatro + el grafico eran redundantes)
   html += kpi({ label: `Gastos de ${mesN}`, value: M.f(c.total), cls: 'hero', stats: [
     { k: 'Promedio', v: deltaProm != null ? `${deltaProm >= 0 ? '+' : '\u2212'}${Math.round(Math.abs(deltaProm) * 100)} %` : '\u2014', cls: deltaProm == null ? '' : deltaProm > 0.05 ? 'neg' : deltaProm < -0.05 ? 'pos' : '' },
