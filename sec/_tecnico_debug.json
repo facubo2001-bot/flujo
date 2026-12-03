@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-02T08:03:05.793Z",
+ "corrida": "2026-12-03T12:40:37.860Z",
  "ok": 377,
  "stooq": 0,
  "yahoo": 377,
@@ -33,8 +33,8 @@
   "SPCX",
   "TTM",
   "TWTR",
-  "WBA",
-  "WBO"
+  "WBO",
+  "WBA"
  ],
- "segundos": 30
+ "segundos": 32
 }
