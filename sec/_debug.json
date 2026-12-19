@@ -1,7 +1,7 @@
 {
- "corrida": "2026-12-18T16:17:06.615Z",
+ "corrida": "2026-12-19T15:28:56.403Z",
  "universo": 408,
- "ok": 322,
+ "ok": 321,
  "sinCik": [
   "AABA",
   "ACWI",
@@ -90,6 +90,7 @@
   "SKHY (F-1:5 F-1/A:5)",
   "SPCX (10-Q:838 S-8:12 S-1/A:5)",
   "SPY",
+  "SYY (S-4:5 S-4MEF:5 S-8:4)",
   "XOM (10-Q:544 424B2:6 POSASR:5)"
  ],
  "errores": [],
