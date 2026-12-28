@@ -1,5 +1,5 @@
 {
- "corrida": "2026-12-27T17:00:39.143Z",
+ "corrida": "2026-12-28T20:52:20.534Z",
  "ok": 377,
  "stooq": 0,
  "yahoo": 377,
@@ -16,8 +16,8 @@
   "CBD",
   "CS",
   "EA",
-  "EBR",
   "ELP",
+  "EBR",
   "ERJ",
   "HNPIY",
   "LFC",
@@ -36,5 +36,5 @@
   "WBA",
   "WBO"
  ],
- "segundos": 22
+ "segundos": 25
 }
